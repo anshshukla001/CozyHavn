@@ -1,0 +1,53 @@
+<% layout('/layouts/boilerplate') %>
+<body>
+    <div class="row">
+        <div class="col-8 offset-2 mt-3">
+            <h1>Edit Details</h1>
+            <form method="POST" action="/listings/<%=list._id%>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input name="list[title]" value="<%=list.title%>" class="form-control" required>
+                    <div class="invalid-feedback">Title should be required</div>
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                   <textarea  name="list[description]" class="form-control" required><%=list.description%></textarea>
+                    <div class="invalid-feedback">Description should be required</div>
+                </div>
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <select name="list[category]" class="form-select" required>
+                        <% const categories = ["Trending", "Rooms", "Iconic Cities", "Mountains", "Castles", "Amazing Pools", "Camping", "Farms", "Arctic"]; %>
+                        <% for(let cat of categories) { %>
+                            <option value="<%= cat %>" <%= list.category === cat ? 'selected' : '' %>><%= cat %></option>
+                        <% } %>
+                    </select>
+                    <div class="invalid-feedback">Please select a category</div>
+                </div>
+                <div class="mb-3">
+                    <label for="image" class="form-label">Upload Image</label>
+                    <input name="list[image]" type="file" class="form-control">
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">Price</label>
+                         <input name="list[price]" value="<%=list.price%>" class="form-control" required>
+                         <div class="invalid-feedback">Price should be required</div>
+                    </div>
+                    <div class="mb-3 col-md-8">
+                        <label for="country" class="form-label">Country</label>
+                        <input name="list[country]" value="<%=list.country%>" class="form-control" required>
+                        <div class="invalid-feedback">Country should be required</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input name="list[location]" value="<%=list.location%>" class="form-control" required>
+                    <div class="invalid-feedback">Location should be required</div>
+                </div>
+                <br><br>
+                <button class="btn btn-dark mb-3">Submit</button>
+            </form><br>
+        </div>
+    </div>
+</body>
