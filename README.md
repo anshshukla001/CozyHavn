@@ -1,1 +1,1 @@
-https://cozyhavn.onrender.com
+https://cozyhavn.onrender.com/listings
